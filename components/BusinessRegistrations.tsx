@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { categoryLabel, type BusinessRegistration } from '@/lib/businesses';
+import { typeLabel, type BusinessRegistration } from '@/lib/businesses';
 
-/** Admin list of businesses that signed up for Tumakuru360 on the home page. */
+/** Admin list of businesses that signed up for Tumakuru360 on either website. */
 export function BusinessRegistrations() {
   const [rows, setRows] = useState<BusinessRegistration[] | null>(null);
   const [error, setError] = useState('');
@@ -25,14 +25,14 @@ export function BusinessRegistrations() {
       </h3>
       {error && <p className="px-lg py-md font-body-sm text-error">{error}</p>}
       {!error && !rows && <p className="px-lg py-md font-body-sm text-on-surface-variant">Loading…</p>}
-      {rows?.length === 0 && <p className="px-lg py-md font-body-sm text-on-surface-variant">No sign-ups yet. Businesses that register on the home page appear here.</p>}
+      {rows?.length === 0 && <p className="px-lg py-md font-body-sm text-on-surface-variant">No sign-ups yet. Businesses that fill in the form appear here.</p>}
       {rows && rows.length > 0 && (
         <ul className="divide-y divide-outline-variant/40">
           {rows.map((r) => (
             <li key={r.id} className="px-lg py-md flex flex-wrap items-center gap-x-lg gap-y-xs font-body-sm text-on-surface">
               <span className="flex-1 min-w-[180px]">
                 <strong className="block">{r.businessName}</strong>
-                <span className="text-on-surface-variant">{r.ownerName}, {categoryLabel(r.category)}{r.createdAt ? `, ${new Date(r.createdAt).toLocaleDateString()}` : ''}</span>
+                <span className="text-on-surface-variant">{r.ownerName}, {typeLabel(r)}{r.createdAt ? `, ${new Date(r.createdAt).toLocaleDateString()}` : ''}</span>
                 {r.about && <span className="block mt-xs">{r.about}</span>}
                 {!r.emailed && <span className="block mt-xs text-error">The email about this one was not sent.</span>}
               </span>

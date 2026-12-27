@@ -1,12 +1,12 @@
 'use client';
 
 import { createContext, useContext, useRef, useState } from 'react';
-import { businessCategories, checkRegistration, type RegistrationErrors } from '@/lib/businesses';
+import { OTHER, businessCategories, checkRegistration, type RegistrationErrors } from '@/lib/businesses';
 import { homeText, type Lang } from '@/lib/homeText';
 import styles from '@/app/home.module.css';
 
 const contactEmail = 'hello@tumakuru360.in';
-const empty = { businessName: '', category: '', ownerName: '', email: '', phone: '', about: '', website: '' };
+const empty = { businessName: '', category: '', otherCategory: '', ownerName: '', email: '', phone: '', about: '', website: '' };
 
 const OpenForm = createContext<() => void>(() => {});
 
@@ -35,9 +35,14 @@ export function HostBusiness({ lang, children }: { lang: Lang; children: React.R
     if (key !== 'website') setErrors({ ...errors, [key]: undefined });
   };
 
+  // Checks a field when the person leaves it. Empty fields wait until they press Send.
+  const leave = (key: keyof RegistrationErrors) => () => {
+    if (form[key].trim()) setErrors({ ...errors, [key]: checkRegistration(form).errors[key] });
+  };
+
   const showErrors = (found: RegistrationErrors) => {
     setErrors(found);
-    const first = ['businessName', 'category', 'ownerName', 'phone', 'email'].find((key) => key in found);
+    const first = ['businessName', 'category', 'otherCategory', 'ownerName', 'phone', 'email', 'about'].find((key) => key in found);
     if (first) document.getElementById(first)?.focus();
   };
 
@@ -61,10 +66,10 @@ export function HostBusiness({ lang, children }: { lang: Lang; children: React.R
 
   const error = (key: keyof RegistrationErrors) => errors[key] && <p id={`${key}-error`} className={styles.error}>{t.errors[key as keyof typeof t.errors]}</p>;
   const link = (key: keyof RegistrationErrors) => ({ 'aria-invalid': !!errors[key], 'aria-describedby': errors[key] ? `${key}-error` : undefined });
-  const input = (key: 'businessName' | 'ownerName' | 'email' | 'phone', label: string, more: React.InputHTMLAttributes<HTMLInputElement>) => (
-    <div className={styles.field}>
+  const input = (key: 'businessName' | 'otherCategory' | 'ownerName' | 'email' | 'phone', label: string, more: React.InputHTMLAttributes<HTMLInputElement>, wide = false) => (
+    <div className={wide ? `${styles.field} ${styles.wide}` : styles.field}>
       <label htmlFor={key}>{label}</label>
-      <input id={key} name={key} value={form[key]} onChange={set(key)} {...link(key)} {...more} />
+      <input id={key} name={key} value={form[key]} onChange={set(key)} onBlur={leave(key)} required {...link(key)} {...more} />
       {error(key)}
     </div>
   );
@@ -86,24 +91,28 @@ export function HostBusiness({ lang, children }: { lang: Lang; children: React.R
               {input('businessName', t.businessName, { autoComplete: 'organization', maxLength: 80 })}
               <div className={styles.field}>
                 <label htmlFor="category">{t.category}</label>
-                <select id="category" name="category" value={form.category} onChange={set('category')} {...link('category')}>
+                <select id="category" name="category" value={form.category} onChange={set('category')} required {...link('category')}>
                   <option value="">{t.choose}</option>
                   {businessCategories.map((c) => <option key={c.slug} value={c.slug}>{lang === 'kn' ? c.kn : c.label}</option>)}
+                  <option value={OTHER}>{t.other}</option>
                 </select>
                 {error('category')}
               </div>
+              {form.category === OTHER && input('otherCategory', t.otherCategory, { maxLength: 80 }, true)}
               {input('ownerName', t.ownerName, { autoComplete: 'name', maxLength: 80 })}
               {input('phone', t.phone, { type: 'tel', autoComplete: 'tel', maxLength: 20 })}
               {input('email', t.email, { type: 'email', autoComplete: 'email', maxLength: 120 })}
               <div className={`${styles.field} ${styles.wide}`}>
                 <label htmlFor="about">{t.about}</label>
-                <textarea id="about" name="about" rows={3} maxLength={1000} value={form.about} onChange={set('about')} />
+                <textarea id="about" name="about" rows={3} maxLength={1000} value={form.about} onChange={set('about')} onBlur={leave('about')} {...link('about')} />
+                {error('about')}
               </div>
               <div className={styles.trap} aria-hidden="true">
                 <label htmlFor="website">Leave this empty</label>
                 <input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} />
               </div>
-              <button type="submit" className={styles.send} disabled={state === 'sending'}>{state === 'sending' ? t.sending : t.send}</button>
+              {/* preventDefault keeps focus in the field: an error appearing on blur would move this button away mid-click. */}
+              <button type="submit" className={styles.send} onMouseDown={(e) => e.preventDefault()} disabled={state === 'sending'}>{state === 'sending' ? t.sending : t.send}</button>
               {failure && <p role="alert" className={`${styles.error} ${styles.wide}`}>{failure} {t.retry} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>}
               <p className={`${styles.small} ${styles.wide}`}>{t.privacy}</p>
             </form>

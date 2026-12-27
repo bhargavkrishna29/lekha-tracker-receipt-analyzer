@@ -25,6 +25,8 @@ const en = {
     businessName: 'Business name',
     category: 'Type of business',
     choose: 'Choose one',
+    other: 'Others',
+    otherCategory: 'What are you looking for?',
     ownerName: 'Your name',
     phone: 'Phone number',
     email: 'Email',
@@ -42,9 +44,11 @@ const en = {
     errors: {
       businessName: 'Enter your business name.',
       category: 'Choose the type of business.',
-      ownerName: 'Enter your name.',
+      otherCategory: 'Tell us what you are looking for.',
+      ownerName: 'Enter your name, without numbers.',
       phone: 'Enter a 10-digit phone number.',
       email: 'Enter an email like name@example.com.',
+      about: 'Write a few words, or leave this empty.',
     },
   },
 };
@@ -73,6 +77,8 @@ const kn: typeof en = {
     businessName: 'ವ್ಯಾಪಾರದ ಹೆಸರು',
     category: 'ವ್ಯಾಪಾರದ ವಿಧ',
     choose: 'ಒಂದನ್ನು ಆರಿಸಿ',
+    other: 'ಇತರೆ',
+    otherCategory: 'ನೀವು ಏನನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಿ?',
     ownerName: 'ನಿಮ್ಮ ಹೆಸರು',
     phone: 'ಫೋನ್ ಸಂಖ್ಯೆ',
     email: 'ಇಮೇಲ್',
@@ -90,9 +96,11 @@ const kn: typeof en = {
     errors: {
       businessName: 'ವ್ಯಾಪಾರದ ಹೆಸರು ಬರೆಯಿರಿ.',
       category: 'ವ್ಯಾಪಾರದ ವಿಧ ಆರಿಸಿ.',
-      ownerName: 'ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ.',
+      otherCategory: 'ನೀವು ಏನನ್ನು ಹುಡುಕುತ್ತಿದ್ದೀರಿ ಎಂದು ಬರೆಯಿರಿ.',
+      ownerName: 'ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ, ಅಂಕಿಗಳಿಲ್ಲದೆ.',
       phone: '10 ಅಂಕಿಯ ಫೋನ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ.',
       email: 'ಸರಿಯಾದ ಇಮೇಲ್ ಬರೆಯಿರಿ. ಉದಾ: name@example.com',
+      about: 'ಕೆಲವು ಪದಗಳಲ್ಲಿ ಬರೆಯಿರಿ, ಅಥವಾ ಖಾಲಿ ಬಿಡಿ.',
     },
   },
 };

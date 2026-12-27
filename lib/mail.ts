@@ -1,6 +1,6 @@
 // Sends mail through an ordinary mailbox. Set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS on the server.
 import nodemailer from 'nodemailer';
-import { categoryLabel, type RegistrationInput } from '@/lib/businesses';
+import { typeLabel, type RegistrationInput } from '@/lib/businesses';
 
 const sendTo = 'hello@tumakuru360.in';
 
@@ -26,7 +26,7 @@ export async function emailRegistration(r: RegistrationInput) {
     subject: `New Tumakuru360 request: ${r.businessName}`,
     text: [
       `Business: ${r.businessName}`,
-      `Type: ${categoryLabel(r.category)}`,
+      `Type: ${typeLabel(r)}`,
       `Name: ${r.ownerName}`,
       `Phone: ${r.phone}`,
       `WhatsApp: https://wa.me/${r.phone.slice(1)}`,

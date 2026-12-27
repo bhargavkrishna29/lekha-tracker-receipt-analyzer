@@ -1,4 +1,4 @@
-// A business asked for a page on Tumakuru360 from the company home page.
+// A business asked for a page on Tumakuru360, from the form on our home page or on tumakuru360.in.
 // The details are emailed to us, with a copy in Firestore in case the email fails.
 // Only the server can read or write that collection: firestore.rules has no rule for it.
 import { NextRequest, NextResponse } from 'next/server';
@@ -10,7 +10,30 @@ import { checkRateLimit } from '@/lib/rateLimit';
 
 export const maxDuration = 30;
 
+// Other websites whose pages may send this form.
+const allowedOrigins = ['https://tumakuru360.in', 'https://www.tumakuru360.in', 'https://tumakuru360.bhargav-cit.workers.dev'];
+
+function allowOrigin(req: NextRequest, res: NextResponse) {
+  const origin = req.headers.get('origin');
+  res.headers.set('Vary', 'Origin');
+  if (origin && allowedOrigins.includes(origin)) {
+    res.headers.set('Access-Control-Allow-Origin', origin);
+    res.headers.set('Access-Control-Allow-Methods', 'POST');
+    res.headers.set('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  return res;
+}
+
+/** Browsers ask this first when the form is on another website. */
+export function OPTIONS(req: NextRequest) {
+  return allowOrigin(req, new NextResponse(null, { status: 204 }));
+}
+
 export async function POST(req: NextRequest) {
+  return allowOrigin(req, await register(req));
+}
+
+async function register(req: NextRequest) {
   const limit = checkRateLimit(req);
   if (!limit.allowed) {
     return NextResponse.json({ error: 'Too many tries from this connection.' }, { status: 429, headers: { 'Retry-After': String(limit.retryAfter ?? 3600) } });

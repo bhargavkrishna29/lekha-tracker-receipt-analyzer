@@ -14,7 +14,7 @@ export async function GET() {
     const snap = await adminDb.collection('businessRegistrations').orderBy('createdAt', 'desc').limit(200).get();
     const registrations = snap.docs.map((doc) => {
       const d = doc.data();
-      return { id: doc.id, businessName: d.businessName, category: d.category, ownerName: d.ownerName, about: d.about, emailed: d.emailed === true, email: d.email, phone: d.phone, createdAt: d.createdAt?.toDate().toISOString() ?? null } satisfies BusinessRegistration;
+      return { id: doc.id, businessName: d.businessName, category: d.category, otherCategory: d.otherCategory ?? '', ownerName: d.ownerName, about: d.about, emailed: d.emailed === true, email: d.email, phone: d.phone, createdAt: d.createdAt?.toDate().toISOString() ?? null } satisfies BusinessRegistration;
     });
     return NextResponse.json({ registrations });
   } catch (err) {
