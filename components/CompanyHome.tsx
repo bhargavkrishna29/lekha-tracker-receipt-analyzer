@@ -21,10 +21,6 @@ export function CompanyHome({ lang }: { lang: Lang }) {
             <TownVideo play={t.play} pause={t.pause} />
             <header className={styles.top}>
               <strong lang="en">Bhargav Engineering</strong>
-              <nav lang="en">
-                <a href="https://tumakuru360.in/">Tumakuru360</a>
-                <Link href="/lekha-tracker">Lekha Tracker</Link>
-              </nav>
               {lang === 'en'
                 ? <Link href="/kn" lang="kn" hrefLang="kn" className={styles.lang}>ಕನ್ನಡ</Link>
                 : <Link href="/" lang="en" hrefLang="en" className={styles.lang}>English</Link>}
