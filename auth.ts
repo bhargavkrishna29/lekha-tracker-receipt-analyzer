@@ -70,7 +70,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   },
 
   pages: {
-    signIn: '/',        // custom homepage for signin
-    error: '/auth-error', // custom error page — avoids 404 on /api/auth/error
+    signIn: '/lekha-tracker',        // custom homepage for signin
+    error: '/lekha-tracker/auth-error', // custom error page — avoids 404 on /api/auth/error
   },
 });

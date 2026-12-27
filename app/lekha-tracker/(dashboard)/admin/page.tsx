@@ -153,7 +153,7 @@ export default function AdminPage() {
     setError('');
     try {
       const res = await fetch('/api/admin/users');
-      if (res.status === 403) { router.replace('/dashboard'); return; }
+      if (res.status === 403) { router.replace('/lekha-tracker/dashboard'); return; }
       if (!res.ok) throw new Error('Failed to load users');
       const data = await res.json();
       setUsers(data.users);
@@ -165,7 +165,7 @@ export default function AdminPage() {
   }, [router]);
 
   useEffect(() => {
-    if (status === 'unauthenticated') { router.replace('/'); return; }
+    if (status === 'unauthenticated') { router.replace('/lekha-tracker'); return; }
     if (status === 'authenticated') fetchUsers();
   }, [status, fetchUsers, router]);
 

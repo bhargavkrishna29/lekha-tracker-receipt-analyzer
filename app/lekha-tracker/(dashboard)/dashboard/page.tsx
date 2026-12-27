@@ -154,7 +154,7 @@ export default function DashboardPage() {
               Total Spent
             </h3>
             <Link
-              href="/budget"
+              href="/lekha-tracker/budget"
               className="text-xs font-semibold text-primary hover:underline flex items-center gap-0.5"
             >
               Budget
@@ -220,7 +220,7 @@ export default function DashboardPage() {
             <h3 className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
               Spending by Category
             </h3>
-            <Link href="/reports" className="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs">
+            <Link href="/lekha-tracker/reports" className="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-xs">
               View Report <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
             </Link>
           </div>
@@ -333,7 +333,7 @@ export default function DashboardPage() {
             <h3 className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
               Recent Uploads
             </h3>
-            <Link href="/receipts" className="text-primary hover:underline font-label-md text-label-md">
+            <Link href="/lekha-tracker/receipts" className="text-primary hover:underline font-label-md text-label-md">
               View All
             </Link>
           </div>
@@ -386,7 +386,7 @@ export default function DashboardPage() {
               Drag &amp; drop a receipt or snap a photo to auto-extract data instantly.
             </p>
             <Link
-              href="/receipts"
+              href="/lekha-tracker/receipts"
               className="w-full rounded-xl p-3 text-center font-semibold text-sm transition-all hover:opacity-90 active:scale-[0.98]"
               style={{
                 background: 'linear-gradient(135deg,#2dd4bf,#3b82f6)',

@@ -167,7 +167,7 @@ export default function ReportsPage() {
       <div className="flex-1 p-margin-mobile md:p-margin-desktop overflow-y-auto flex flex-col items-center justify-center gap-4 text-on-surface-variant">
         <span className="material-symbols-outlined text-[64px] opacity-30">bar_chart</span>
         <p className="text-lg font-medium">No receipts yet — upload your first receipt to see reports.</p>
-        <Link href="/receipts" className="px-6 py-2 rounded-full text-sm font-semibold" style={{ background: 'linear-gradient(135deg,#2dd4bf,#3b82f6)', color: '#0a1628' }}>
+        <Link href="/lekha-tracker/receipts" className="px-6 py-2 rounded-full text-sm font-semibold" style={{ background: 'linear-gradient(135deg,#2dd4bf,#3b82f6)', color: '#0a1628' }}>
           Upload Receipt
         </Link>
       </div>

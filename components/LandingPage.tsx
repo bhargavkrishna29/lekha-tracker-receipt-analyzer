@@ -349,7 +349,7 @@ export default function LandingPage() {
         {/* Navigation */}
         <header className="fixed top-0 w-full z-50 glass border-b-0 border-white/5 transition-all duration-300">
             <div className="max-w-[1280px] mx-auto px-6 h-20 flex items-center justify-between">
-                <Link href="/" className="flex items-center gap-3 cursor-pointer group">
+                <Link href="/lekha-tracker" className="flex items-center gap-3 cursor-pointer group">
                     <div className="w-11 h-11 bg-white rounded-md flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-xl transition-all duration-300">
                         <Image src="/logo.png" alt="Lekha Tracker Logo" width={34} height={34} className="object-contain" unoptimized />
                     </div>
@@ -368,8 +368,8 @@ export default function LandingPage() {
                 </nav>
 
                 <div className="flex items-center gap-4">
-                    <Link href="/login" className="hidden md:block text-sm font-medium text-slate-300 hover:text-white transition-colors">Sign in</Link>
-                    <Link href="/signup" className="btn-glow px-5 py-2.5 rounded-full bg-white text-dark-900 font-semibold text-sm hover:scale-105 transition-transform flex items-center gap-2">
+                    <Link href="/lekha-tracker/login" className="hidden md:block text-sm font-medium text-slate-300 hover:text-white transition-colors">Sign in</Link>
+                    <Link href="/lekha-tracker/signup" className="btn-glow px-5 py-2.5 rounded-full bg-white text-dark-900 font-semibold text-sm hover:scale-105 transition-transform flex items-center gap-2">
                         Get Started
                         <span className="material-symbols-rounded text-[18px]">arrow_forward</span>
                     </Link>
@@ -398,7 +398,7 @@ export default function LandingPage() {
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                    <Link href="/signup" className="btn-glow px-8 py-4 rounded-full bg-gradient-to-r from-brand-500 to-blue-600 text-white font-semibold shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all flex items-center justify-center gap-2">
+                    <Link href="/lekha-tracker/signup" className="btn-glow px-8 py-4 rounded-full bg-gradient-to-r from-brand-500 to-blue-600 text-white font-semibold shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all flex items-center justify-center gap-2">
                         Start Free Trial
                     </Link>
                     <a href="#how-it-works" className="px-8 py-4 rounded-full glass text-white font-medium hover:bg-white/5 transition-colors flex items-center justify-center gap-2 border border-white/10">
@@ -733,7 +733,7 @@ export default function LandingPage() {
                 <p className="text-xl text-slate-400 mb-10 max-w-[672px] mx-auto font-sans">Join thousands of professionals who have streamlined their expense tracking and gained clear financial intelligence.</p>
                 
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
-                    <Link href="/signup" className="btn-glow px-10 py-5 rounded-full bg-white text-dark-900 font-bold text-lg hover:scale-105 transition-transform w-full sm:w-auto text-center shadow-[0_0_40px_rgba(255,255,255,0.3)]">
+                    <Link href="/lekha-tracker/signup" className="btn-glow px-10 py-5 rounded-full bg-white text-dark-900 font-bold text-lg hover:scale-105 transition-transform w-full sm:w-auto text-center shadow-[0_0_40px_rgba(255,255,255,0.3)]">
                         Start Your Free Trial
                     </Link>
                     <div className="text-left text-sm text-slate-400 flex flex-col justify-center font-sans">

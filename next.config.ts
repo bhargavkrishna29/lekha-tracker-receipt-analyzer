@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+// Pages that used to sit at the root of the domain, before the app moved to /lekha-tracker.
+const movedPages = ['dashboard', 'receipts', 'budget', 'reports', 'settings', 'admin', 'login', 'signup', 'auth-error'];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return movedPages.map((page) => ({
+      source: `/${page}`,
+      destination: `/lekha-tracker/${page}`,
+      permanent: false,
+    }));
+  },
   // Silence "multiple lockfiles" warning when project is nested inside OneDrive
   outputFileTracingRoot: path.join(__dirname),
   serverExternalPackages: ['firebase-admin', '@google-cloud/firestore', 'google-gax'],

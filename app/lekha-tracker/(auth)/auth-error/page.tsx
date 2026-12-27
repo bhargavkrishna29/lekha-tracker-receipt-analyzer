@@ -35,7 +35,7 @@ function AuthErrorContent() {
         )}
         <div className="flex flex-col gap-3 pt-2">
           <Link
-            href="/"
+            href="/lekha-tracker"
             className="inline-block px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition"
           >
             Back to Sign-in

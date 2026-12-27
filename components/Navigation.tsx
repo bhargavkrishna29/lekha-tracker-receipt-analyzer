@@ -52,19 +52,19 @@ export function Navigation({ children }: { children: React.ReactNode }) {
   const unreadCount = notifications?.filter(n => !n.read).length || 0;
 
   const navItems = [
-    { name: 'Dashboard', href: '/dashboard', icon: 'dashboard' },
-    { name: 'Receipts', href: '/receipts', icon: 'receipt_long' },
-    { name: 'Budget', href: '/budget', icon: 'account_balance_wallet' },
-    { name: 'Reports', href: '/reports', icon: 'bar_chart' },
-    { name: 'Settings', href: '/settings', icon: 'settings' },
-    ...(isAdmin ? [{ name: 'Admin Panel', href: '/admin', icon: 'admin_panel_settings' }] : []),
+    { name: 'Dashboard', href: '/lekha-tracker/dashboard', icon: 'dashboard' },
+    { name: 'Receipts', href: '/lekha-tracker/receipts', icon: 'receipt_long' },
+    { name: 'Budget', href: '/lekha-tracker/budget', icon: 'account_balance_wallet' },
+    { name: 'Reports', href: '/lekha-tracker/reports', icon: 'bar_chart' },
+    { name: 'Settings', href: '/lekha-tracker/settings', icon: 'settings' },
+    ...(isAdmin ? [{ name: 'Admin Panel', href: '/lekha-tracker/admin', icon: 'admin_panel_settings' }] : []),
   ];
 
   return (
     <div className="bg-surface text-on-surface font-body-md min-h-screen flex">
       {/* SideNavBar */}
       <nav className="h-screen w-64 fixed left-0 top-0 bg-surface-container-low hidden md:flex flex-col py-lg px-md z-50 border-r border-outline-variant">
-        <Link href="/" className="mb-xl block cursor-pointer group">
+        <Link href="/lekha-tracker" className="mb-xl block cursor-pointer group">
           <div className="flex items-center gap-3 mb-sm">
             <div className="w-12 h-12 bg-white rounded-md flex items-center justify-center flex-shrink-0 shadow-sm group-hover:shadow transition-shadow">
               <Image
@@ -118,7 +118,7 @@ export function Navigation({ children }: { children: React.ReactNode }) {
         {/* TopAppBar */}
         <header className="docked full-width top-0 sticky z-40 bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop py-xs shadow-none">
           <div className="flex items-center md:hidden">
-            <Link href="/" className="flex items-center gap-2 cursor-pointer">
+            <Link href="/lekha-tracker" className="flex items-center gap-2 cursor-pointer">
               <div className="w-8 h-8 bg-white rounded flex items-center justify-center flex-shrink-0 shadow-sm">
                 <Image src="/logo.png" alt="Lekha Tracker Logo" width={24} height={24} className="object-contain" unoptimized />
               </div>
@@ -199,18 +199,18 @@ export function Navigation({ children }: { children: React.ReactNode }) {
                     <p className="font-body-sm text-on-surface-variant truncate">{session?.user?.email}</p>
                   </div>
                   <div className="flex flex-col">
-                    <Link href="/settings" className="px-md py-sm hover:bg-surface-container-lowest font-body-md flex items-center gap-sm transition-colors text-on-surface" onClick={() => setShowProfile(false)}>
+                    <Link href="/lekha-tracker/settings" className="px-md py-sm hover:bg-surface-container-lowest font-body-md flex items-center gap-sm transition-colors text-on-surface" onClick={() => setShowProfile(false)}>
                       <span className="material-symbols-outlined text-[20px]">person</span>
                       Profile Settings
                     </Link>
                     {isAdmin && (
-                      <Link href="/admin" className="px-md py-sm hover:bg-primary/10 font-body-md flex items-center gap-sm transition-colors text-primary" onClick={() => setShowProfile(false)}>
+                      <Link href="/lekha-tracker/admin" className="px-md py-sm hover:bg-primary/10 font-body-md flex items-center gap-sm transition-colors text-primary" onClick={() => setShowProfile(false)}>
                         <span className="material-symbols-outlined text-[20px]">admin_panel_settings</span>
                         Admin Panel
                       </Link>
                     )}
                     <button 
-                      onClick={() => signOut({ callbackUrl: '/' })}
+                      onClick={() => signOut({ callbackUrl: '/lekha-tracker' })}
                       className="px-md py-sm hover:bg-error-container text-error font-body-md flex items-center gap-sm transition-colors w-full text-left"
                     >
                       <span className="material-symbols-outlined text-[20px]">logout</span>

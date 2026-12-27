@@ -38,7 +38,7 @@ export default function SignupPage() {
         } catch (e) { 
           console.error('Failed to initialize user data:', e); 
         }
-        router.push('/dashboard'); 
+        router.push('/lekha-tracker/dashboard'); 
       }
     } catch (err: unknown) {
       const code = (err as { code?: string }).code ?? '';
@@ -48,7 +48,7 @@ export default function SignupPage() {
 
   async function handleGoogle() {
     setGoogleLoading(true);
-    await signIn('google', { callbackUrl: '/dashboard' });
+    await signIn('google', { callbackUrl: '/lekha-tracker/dashboard' });
   }
 
   return (
@@ -129,7 +129,7 @@ export default function SignupPage() {
           <div style={{ position: 'absolute', bottom: -120, right: -120, width: 300, height: 300, borderRadius: '50%', background: 'rgba(59,130,246,0.1)', filter: 'blur(80px)', pointerEvents: 'none' }} />
 
           {/* Logo */}
-          <Link href="/" style={{ display: 'inline-flex', alignItems: 'center', gap: 12, position: 'relative', zIndex: 1, textDecoration: 'none' }}>
+          <Link href="/lekha-tracker" style={{ display: 'inline-flex', alignItems: 'center', gap: 12, position: 'relative', zIndex: 1, textDecoration: 'none' }}>
             <div style={{ width: 44, height: 44, backgroundColor: '#fff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <Image
                 src="/logo.png"
@@ -221,7 +221,7 @@ export default function SignupPage() {
 
             <p style={{ marginTop: 24, textAlign: 'center', color: '#475569', fontSize: 14 }}>
               Already have an account?{' '}
-              <Link href="/login" style={{ color: '#2dd4bf', fontWeight: 600, textDecoration: 'none' }}>
+              <Link href="/lekha-tracker/login" style={{ color: '#2dd4bf', fontWeight: 600, textDecoration: 'none' }}>
                 Sign in
               </Link>
             </p>
