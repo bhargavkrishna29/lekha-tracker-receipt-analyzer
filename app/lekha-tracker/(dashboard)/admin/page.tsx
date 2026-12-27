@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import { BusinessRegistrations } from '@/components/BusinessRegistrations';
 import type { AdminUser, UserRole } from '@/types';
 
 // ── Role badge colours ────────────────────────────────────────────────────
@@ -263,6 +264,8 @@ export default function AdminPage() {
           Manage users, assign roles, and control access to Lekha Tracker.
         </p>
       </div>
+
+      {!loading && !error && <BusinessRegistrations />}
 
       {/* Stats row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-md mb-lg">

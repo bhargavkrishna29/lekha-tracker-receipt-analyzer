@@ -1,49 +1,51 @@
+import { Anek_Kannada } from 'next/font/google';
 import Link from 'next/link';
+import { RegisterForm } from '@/components/RegisterForm';
 import styles from './home.module.css';
 
-// Shown at the foot of the page when filled in.
-const contactEmail = '';
+const anek = Anek_Kannada({ subsets: ['latin', 'kannada'], display: 'swap' });
 
 export default function CompanyHome() {
   return (
-    <main className={styles.split}>
-      <h1 className={styles.hidden}>Bhargav Engineering. Software for your accounts and your city.</h1>
-      <p className={styles.name}>Bhargav Engineering</p>
+    <div className={`${styles.page} ${anek.className}`}>
+      <header className={styles.top}>
+        <strong>Bhargav Engineering</strong>
+        <nav>
+          <a href="https://tumakuru360.in/">Tumakuru360</a>
+          <Link href="/lekha-tracker">Lekha Tracker</Link>
+        </nav>
+      </header>
 
-      <Link href="/lekha-tracker" className={`${styles.half} ${styles.lekha}`}>
-        <div className={styles.receipt} aria-hidden="true">
-          <p>RECEIPT</p>
-          <ul>
-            <li><span>Rice, 5 kg</span><span>340</span></li>
-            <li><span>Coffee powder</span><span>180</span></li>
-            <li><span>Vegetables</span><span>125</span></li>
-          </ul>
-          <p className={styles.total}><span>Groceries</span><span>₹645</span></p>
-        </div>
-        <span className={styles.big} aria-hidden="true">Software for<br />your accounts</span>
-        <span className={styles.about}>
-          <strong>Lekha Tracker</strong>
-          Photograph a receipt. It reads the items and tracks your spending.
-        </span>
-        <span className={styles.go}>Open Lekha Tracker <span aria-hidden="true">→</span></span>
-      </Link>
+      <main>
+        <section className={styles.hero}>
+          <h1>Add your business to Tumakuru360</h1>
+          <p lang="kn">ನಿಮ್ಮ ವ್ಯಾಪಾರವನ್ನು ತುಮಕೂರು360 ಗೆ ಸೇರಿಸಿ</p>
+          <p>People in Tumakuru look there for restaurants, halls, builders, car rentals and more. Register here and we’ll make your page.</p>
+          <RegisterForm />
+        </section>
 
-      <a href="https://tumakuru360.in/" className={`${styles.half} ${styles.city}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/devarayanadurga.webp" alt="" />
-        <span className={styles.big} aria-hidden="true">and<br />your city.</span>
-        <span className={styles.about}>
-          <strong>Tumakuru360</strong>
-          Find restaurants, marriage halls, car rentals and landmarks in Tumakuru.
-        </span>
-        <span className={styles.go}>Open Tumakuru360 <span aria-hidden="true">→</span></span>
-      </a>
+        <section className={styles.lekha}>
+          <div>
+            <h2>Keep track of what your business spends</h2>
+            <p>Take a photo of a bill with Lekha Tracker. It reads the items, sorts them and adds up your spending.</p>
+            <Link href="/lekha-tracker" className={styles.button}>Open Lekha Tracker</Link>
+          </div>
+          <div className={styles.receipt} aria-hidden="true">
+            <ul>
+              <li><span>Rice, 25 kg</span><span>1,450</span></li>
+              <li><span>Cooking oil</span><span>780</span></li>
+              <li><span>Vegetables</span><span>620</span></li>
+            </ul>
+            <p><span>Groceries</span><span>₹2,850</span></p>
+          </div>
+        </section>
+      </main>
 
       <footer className={styles.foot}>
         <span>© {new Date().getFullYear()} Bhargav Engineering</span>
-        {contactEmail && <a href={`mailto:${contactEmail}`}>{contactEmail}</a>}
-        <span>Photo: <a href="https://commons.wikimedia.org/wiki/File:Devarayanadurga_hills.jpg">Psubhashish</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></span>
+        <a href="mailto:hello@tumakuru360.in">hello@tumakuru360.in</a>
+        <a href="https://tumakuru360.in/credits/">Photo credits</a>
       </footer>
-    </main>
+    </div>
   );
 }
