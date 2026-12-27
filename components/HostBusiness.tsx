@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useRef, useState } from 'react';
 import { businessCategories, checkRegistration, type RegistrationErrors } from '@/lib/businesses';
+import { homeText, type Lang } from '@/lib/homeText';
 import styles from '@/app/home.module.css';
 
 const contactEmail = 'hello@tumakuru360.in';
@@ -16,7 +17,8 @@ export function HostButton({ className, children }: { className?: string; childr
 }
 
 /** Holds the form in a dialog, so that HostButton works anywhere inside. */
-export function HostBusiness({ children }: { children: React.ReactNode }) {
+export function HostBusiness({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const t = homeText[lang].form;
   const dialog = useRef<HTMLDialogElement>(null);
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<RegistrationErrors>({});
@@ -50,14 +52,14 @@ export function HostBusiness({ children }: { children: React.ReactNode }) {
       if (res.ok) return setState('done');
       const data = await res.json().catch(() => ({}));
       if (data.errors) showErrors(data.errors);
-      else setFailure(data.error ?? 'We could not send your details.');
+      else setFailure(res.status === 429 ? t.tooMany : t.notSent);
     } catch {
-      setFailure('We could not reach the server.');
+      setFailure(t.offline);
     }
     setState('idle');
   }
 
-  const error = (key: keyof RegistrationErrors) => errors[key] && <p id={`${key}-error`} className={styles.error}>{errors[key]}</p>;
+  const error = (key: keyof RegistrationErrors) => errors[key] && <p id={`${key}-error`} className={styles.error}>{t.errors[key as keyof typeof t.errors]}</p>;
   const link = (key: keyof RegistrationErrors) => ({ 'aria-invalid': !!errors[key], 'aria-describedby': errors[key] ? `${key}-error` : undefined });
   const input = (key: 'businessName' | 'ownerName' | 'email' | 'phone', label: string, more: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div className={styles.field}>
@@ -72,38 +74,38 @@ export function HostBusiness({ children }: { children: React.ReactNode }) {
       {children}
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="host-title" onClick={(e) => e.target === dialog.current && dialog.current.close()}>
         <div className={styles.sheet}>
-          <button type="button" className={styles.close} onClick={() => dialog.current?.close()}>Close</button>
+          <button type="button" className={styles.close} onClick={() => dialog.current?.close()}>{t.close}</button>
           {state === 'done' ? (
             <div role="status">
-              <h2 id="host-title">Thank you, {form.ownerName.trim()}.</h2>
-              <p>We have the details for {form.businessName.trim()}. We’ll contact you at {form.phone} or {form.email} about photos, prices and timings.</p>
+              <h2 id="host-title">{t.thanks(form.ownerName.trim())}</h2>
+              <p>{t.next(form.businessName.trim(), form.phone, form.email)}</p>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
-              <h2 id="host-title">Host your business on Tumakuru360</h2>
-              {input('businessName', 'Business name', { autoComplete: 'organization', maxLength: 80 })}
+              <h2 id="host-title">{t.title}</h2>
+              {input('businessName', t.businessName, { autoComplete: 'organization', maxLength: 80 })}
               <div className={styles.field}>
-                <label htmlFor="category">Type of business</label>
+                <label htmlFor="category">{t.category}</label>
                 <select id="category" name="category" value={form.category} onChange={set('category')} {...link('category')}>
-                  <option value="">Choose one</option>
-                  {businessCategories.map((c) => <option key={c.slug} value={c.slug}>{c.label}</option>)}
+                  <option value="">{t.choose}</option>
+                  {businessCategories.map((c) => <option key={c.slug} value={c.slug}>{lang === 'kn' ? c.kn : c.label}</option>)}
                 </select>
                 {error('category')}
               </div>
-              {input('ownerName', 'Your name', { autoComplete: 'name', maxLength: 80 })}
-              {input('phone', 'Phone number', { type: 'tel', autoComplete: 'tel', maxLength: 20 })}
-              {input('email', 'Email', { type: 'email', autoComplete: 'email', maxLength: 120 })}
+              {input('ownerName', t.ownerName, { autoComplete: 'name', maxLength: 80 })}
+              {input('phone', t.phone, { type: 'tel', autoComplete: 'tel', maxLength: 20 })}
+              {input('email', t.email, { type: 'email', autoComplete: 'email', maxLength: 120 })}
               <div className={`${styles.field} ${styles.wide}`}>
-                <label htmlFor="about">About your business (optional)</label>
+                <label htmlFor="about">{t.about}</label>
                 <textarea id="about" name="about" rows={3} maxLength={1000} value={form.about} onChange={set('about')} />
               </div>
               <div className={styles.trap} aria-hidden="true">
                 <label htmlFor="website">Leave this empty</label>
                 <input id="website" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set('website')} />
               </div>
-              <button type="submit" className={styles.send} disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send my details'}</button>
-              {failure && <p role="alert" className={`${styles.error} ${styles.wide}`}>{failure} Please try again, or email <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.</p>}
-              <p className={`${styles.small} ${styles.wide}`}>We use these details only to contact you about your page.</p>
+              <button type="submit" className={styles.send} disabled={state === 'sending'}>{state === 'sending' ? t.sending : t.send}</button>
+              {failure && <p role="alert" className={`${styles.error} ${styles.wide}`}>{failure} {t.retry} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>}
+              <p className={`${styles.small} ${styles.wide}`}>{t.privacy}</p>
             </form>
           )}
         </div>

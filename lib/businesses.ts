@@ -1,17 +1,17 @@
 // Same categories as tumakuru360.in. Some have photos in public/categories, credited at tumakuru360.in/credits/.
 export const businessCategories = [
-  { slug: 'restaurants', label: 'Restaurants' },
-  { slug: 'marriage-halls', label: 'Marriage halls' },
-  { slug: 'construction', label: 'Construction' },
-  { slug: 'car-rentals', label: 'Car rentals' },
-  { slug: 'clinics', label: 'Clinics' },
-  { slug: 'coaching', label: 'Coaching' },
-  { slug: 'homestays', label: 'Homestays' },
-  { slug: 'properties', label: 'Properties' },
-  { slug: 'shops', label: 'Shops' },
-  { slug: 'salons', label: 'Salons' },
-  { slug: 'photography', label: 'Photography' },
-  { slug: 'home-services', label: 'Home services' },
+  { slug: 'restaurants', label: 'Restaurants', kn: 'ಹೋಟೆಲ್‌ಗಳು' },
+  { slug: 'marriage-halls', label: 'Marriage halls', kn: 'ಕಲ್ಯಾಣ ಮಂಟಪಗಳು' },
+  { slug: 'construction', label: 'Construction', kn: 'ಕಟ್ಟಡ ನಿರ್ಮಾಣ' },
+  { slug: 'car-rentals', label: 'Car rentals', kn: 'ಕಾರು ಬಾಡಿಗೆ' },
+  { slug: 'clinics', label: 'Clinics', kn: 'ಕ್ಲಿನಿಕ್‌ಗಳು' },
+  { slug: 'coaching', label: 'Coaching', kn: 'ಕೋಚಿಂಗ್' },
+  { slug: 'homestays', label: 'Homestays', kn: 'ಹೋಂಸ್ಟೇಗಳು' },
+  { slug: 'properties', label: 'Properties', kn: 'ಆಸ್ತಿ' },
+  { slug: 'shops', label: 'Shops', kn: 'ಅಂಗಡಿಗಳು' },
+  { slug: 'salons', label: 'Salons', kn: 'ಸಲೂನ್‌ಗಳು' },
+  { slug: 'photography', label: 'Photography', kn: 'ಫೋಟೋಗ್ರಫಿ' },
+  { slug: 'home-services', label: 'Home services', kn: 'ಮನೆ ಸೇವೆಗಳು' },
 ] as const;
 
 export const categoryLabel = (slug: string) => businessCategories.find((c) => c.slug === slug)?.label ?? slug;

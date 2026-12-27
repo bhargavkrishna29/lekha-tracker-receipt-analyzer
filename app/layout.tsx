@@ -4,8 +4,8 @@ import { Providers } from '@/components/Providers';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bhargavengineering.com'),
-  title: 'Bhargav Engineering | Websites, advertising and AI for Tumakuru businesses',
-  description: 'We help businesses in Tumakuru get found online, with pages on Tumakuru360 and software that uses AI.',
+  title: 'Bhargav Engineering | Advertising for Tumakuru businesses',
+  description: 'We help businesses in Tumakuru get found online, with their own page on Tumakuru360, and track their expenses with Lekha Tracker.',
   alternates: { canonical: '/' },
 };
 

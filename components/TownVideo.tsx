@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import styles from '@/app/home.module.css';
 
 /** The looping background film. It stays still for people who ask for less motion, and anyone can pause it. */
-export function TownVideo() {
+export function TownVideo({ play, pause }: { play: string; pause: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -24,7 +24,7 @@ export function TownVideo() {
         <source src="/video/town.mp4" type="video/mp4" />
       </video>
       <button type="button" className={styles.pause} onClick={() => (playing ? video.current?.pause() : video.current?.play())}>
-        {playing ? 'Pause video' : 'Play video'}
+        {playing ? pause : play}
       </button>
     </>
   );
