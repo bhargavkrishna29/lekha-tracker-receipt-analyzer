@@ -1,4 +1,4 @@
-// Lists businesses that signed up on the home page. Admins only.
+// Lists businesses that asked for a Tumakuru360 page on the home page. Admins only.
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { adminDb } from '@/lib/firebase-admin';
@@ -14,7 +14,7 @@ export async function GET() {
     const snap = await adminDb.collection('businessRegistrations').orderBy('createdAt', 'desc').limit(200).get();
     const registrations = snap.docs.map((doc) => {
       const d = doc.data();
-      return { id: doc.id, businessName: d.businessName, category: d.category, email: d.email, phone: d.phone, createdAt: d.createdAt?.toDate().toISOString() ?? null } satisfies BusinessRegistration;
+      return { id: doc.id, businessName: d.businessName, category: d.category, ownerName: d.ownerName, about: d.about, emailed: d.emailed === true, email: d.email, phone: d.phone, createdAt: d.createdAt?.toDate().toISOString() ?? null } satisfies BusinessRegistration;
     });
     return NextResponse.json({ registrations });
   } catch (err) {

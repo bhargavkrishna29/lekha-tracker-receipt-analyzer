@@ -1,9 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { businessCategories, type BusinessRegistration } from '@/lib/businesses';
-
-const label = (slug: string) => businessCategories.find((c) => c.slug === slug)?.label ?? slug;
+import { categoryLabel, type BusinessRegistration } from '@/lib/businesses';
 
 /** Admin list of businesses that signed up for Tumakuru360 on the home page. */
 export function BusinessRegistrations() {
@@ -34,7 +32,9 @@ export function BusinessRegistrations() {
             <li key={r.id} className="px-lg py-md flex flex-wrap items-center gap-x-lg gap-y-xs font-body-sm text-on-surface">
               <span className="flex-1 min-w-[180px]">
                 <strong className="block">{r.businessName}</strong>
-                <span className="text-on-surface-variant">{label(r.category)}{r.createdAt ? `, ${new Date(r.createdAt).toLocaleDateString()}` : ''}</span>
+                <span className="text-on-surface-variant">{r.ownerName}, {categoryLabel(r.category)}{r.createdAt ? `, ${new Date(r.createdAt).toLocaleDateString()}` : ''}</span>
+                {r.about && <span className="block mt-xs">{r.about}</span>}
+                {!r.emailed && <span className="block mt-xs text-error">The email about this one was not sent.</span>}
               </span>
               <a className="text-primary underline" href={`tel:${r.phone}`}>{r.phone}</a>
               <a className="text-primary underline" href={`https://wa.me/${r.phone.slice(1)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
