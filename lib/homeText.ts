@@ -3,7 +3,7 @@ export type Lang = 'en' | 'kn';
 
 const en = {
   title: 'We help local businesses get found',
-  intro: 'Bhargav Engineering advertises Tumakuru’s businesses online and builds software that handles their everyday work.',
+  intro: 'Bhargav Engineering helps Tumakuru’s businesses reach more customers online, and builds software that handles their everyday work.',
   cta: 'Host your business',
   play: 'Play video',
   pause: 'Pause video',
@@ -51,7 +51,7 @@ const en = {
 
 const kn: typeof en = {
   title: 'ಸ್ಥಳೀಯ ವ್ಯಾಪಾರಗಳು ಜನರಿಗೆ ಸಿಗುವಂತೆ ಮಾಡುತ್ತೇವೆ',
-  intro: 'ಭಾರ್ಗವ್ ಎಂಜಿನಿಯರಿಂಗ್ ತುಮಕೂರಿನ ವ್ಯಾಪಾರಗಳಿಗೆ ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಪ್ರಚಾರ ನೀಡುತ್ತದೆ ಮತ್ತು ಅವುಗಳ ದಿನನಿತ್ಯದ ಕೆಲಸ ಸುಲಭಗೊಳಿಸುವ ಸಾಫ್ಟ್‌ವೇರ್ ತಯಾರಿಸುತ್ತದೆ.',
+  intro: 'ಭಾರ್ಗವ್ ಎಂಜಿನಿಯರಿಂಗ್ ತುಮಕೂರಿನ ವ್ಯಾಪಾರಗಳು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಹೆಚ್ಚು ಗ್ರಾಹಕರನ್ನು ತಲುಪಲು ನೆರವಾಗುತ್ತದೆ ಮತ್ತು ಅವುಗಳ ದಿನನಿತ್ಯದ ಕೆಲಸ ಸುಲಭಗೊಳಿಸುವ ಸಾಫ್ಟ್‌ವೇರ್ ತಯಾರಿಸುತ್ತದೆ.',
   cta: 'ನಿಮ್ಮ ವ್ಯಾಪಾರ ಸೇರಿಸಿ',
   play: 'ವಿಡಿಯೋ ಪ್ಲೇ ಮಾಡಿ',
   pause: 'ವಿಡಿಯೋ ನಿಲ್ಲಿಸಿ',
