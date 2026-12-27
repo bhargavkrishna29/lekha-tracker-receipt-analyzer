@@ -3,7 +3,7 @@ import './globals.css';
 import { Providers } from '@/components/Providers';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://bhargavengineering.com'),
+  metadataBase: new URL('https://www.bhargavengineering.com'),
   title: 'Bhargav Engineering | Advertising for Tumakuru businesses',
   description: 'We help businesses in Tumakuru get found online, with their own page on Tumakuru360, and track their expenses with Lekha Tracker.',
   alternates: { canonical: '/' },
