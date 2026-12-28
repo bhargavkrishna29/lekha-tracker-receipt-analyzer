@@ -69,7 +69,7 @@ export function HostBusiness({ lang, children }: { lang: Lang; children: React.R
   const input = (key: 'businessName' | 'otherCategory' | 'ownerName' | 'email' | 'phone', label: string, more: React.InputHTMLAttributes<HTMLInputElement>, wide = false) => (
     <div className={wide ? `${styles.field} ${styles.wide}` : styles.field}>
       <label htmlFor={key}>{label}</label>
-      <input id={key} name={key} value={form[key]} onChange={set(key)} onBlur={leave(key)} required {...link(key)} {...more} />
+      <input id={key} name={key} value={form[key]} onChange={set(key)} onBlur={leave(key)} required={key !== 'email'} {...link(key)} {...more} />
       {error(key)}
     </div>
   );

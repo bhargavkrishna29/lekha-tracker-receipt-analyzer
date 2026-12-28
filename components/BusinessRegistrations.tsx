@@ -38,7 +38,7 @@ export function BusinessRegistrations() {
               </span>
               <a className="text-primary underline" href={`tel:${r.phone}`}>{r.phone}</a>
               <a className="text-primary underline" href={`https://wa.me/${r.phone.slice(1)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a className="text-primary underline break-all" href={`mailto:${r.email}`}>{r.email}</a>
+              {r.email && <a className="text-primary underline break-all" href={`mailto:${r.email}`}>{r.email}</a>}
             </li>
           ))}
         </ul>

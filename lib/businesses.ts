@@ -28,6 +28,7 @@ export type BusinessRegistration = {
   /** Filled in only when category is "other". */
   otherCategory: string;
   ownerName: string;
+  /** Empty when they left it out. The phone number is always there. */
   email: string;
   phone: string;
   about: string;
@@ -64,7 +65,7 @@ export function checkRegistration(raw: Record<string, unknown>): { value: Regist
   if (category !== OTHER && !businessCategories.some((c) => c.slug === category)) errors.category = 'Choose the type of business.';
   if (category === OTHER && !words(value.otherCategory)) errors.otherCategory = 'Tell us what you are looking for.';
   if (!words(value.ownerName) || /\d/.test(value.ownerName)) errors.ownerName = 'Enter your name, without numbers.';
-  if (value.email.length > 120 || !/^[^\s@,;<>()"]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(value.email) || /^\.|\.\.|\.@/.test(value.email)) errors.email = 'Enter an email like name@example.com.';
+  if (value.email && (value.email.length > 120 || !/^[^\s@,;<>()"]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(value.email) || /^\.|\.\.|\.@/.test(value.email))) errors.email = 'Enter an email like name@example.com, or leave this empty.';
   // Indian numbers have 10 digits after +91. Other countries differ.
   if (!/^\+(91[1-9]\d{9}|(?!91)[1-9]\d{8,13})$/.test(phone) || /(\d)\1{8}/.test(phone)) errors.phone = 'Enter a 10-digit phone number.';
   if (value.about && !hasLetter(value.about)) errors.about = 'Write a few words, or leave this empty.';

@@ -22,7 +22,7 @@ export async function emailRegistration(r: RegistrationInput) {
   await transport.sendMail({
     from: { name: 'Bhargav Engineering website', address: SMTP_USER },
     to: sendTo,
-    replyTo: { name: r.ownerName, address: r.email },
+    ...(r.email && { replyTo: { name: r.ownerName, address: r.email } }),
     subject: `New Tumakuru360 request: ${r.businessName}`,
     text: [
       `Business: ${r.businessName}`,
@@ -30,11 +30,11 @@ export async function emailRegistration(r: RegistrationInput) {
       `Name: ${r.ownerName}`,
       `Phone: ${r.phone}`,
       `WhatsApp: https://wa.me/${r.phone.slice(1)}`,
-      `Email: ${r.email}`,
+      `Email: ${r.email || 'not given'}`,
       '',
       r.about ? `About the business:\n${r.about}` : 'They left "About the business" empty.',
       '',
-      'Reply to this email to answer them.',
+      r.email ? 'Reply to this email to answer them.' : 'They gave no email, so call or WhatsApp them. A reply to this email will not reach them.',
     ].join('\n'),
   });
 }
