@@ -32,12 +32,12 @@ export function HostBusiness({ lang, children }: { lang: Lang; children: React.R
 
   const set = (key: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [key]: e.target.value });
-    if (key !== 'website') setErrors({ ...errors, [key]: undefined });
+    if (key !== 'website') setErrors((old) => ({ ...old, [key]: undefined }));
   };
 
   // Checks a field when the person leaves it. Empty fields wait until they press Send.
   const leave = (key: keyof RegistrationErrors) => () => {
-    if (form[key].trim()) setErrors({ ...errors, [key]: checkRegistration(form).errors[key] });
+    if (form[key].trim()) setErrors((old) => ({ ...old, [key]: checkRegistration(form).errors[key] }));
   };
 
   const showErrors = (found: RegistrationErrors) => {
